@@ -1,0 +1,292 @@
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0b141a; /* Dark background */
+  color: #f2f4f5; /* Light text */
+  width: 320px;
+  overflow-x: hidden;
+}
+
+.card {
+  padding: 18px;
+  background: #1a282d; /* Subtle gray-blue dark card */
+  border-radius: 12px;
+  border: 1px solid #2d3c42;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2d3c42;
+}
+
+.logo svg {
+  display: block;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+/* Content & Sections */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Form Controls */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #81949a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input[type="number"] {
+  background-color: #0b141a;
+  border: 1px solid #3d5158;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: #ff4500; /* Reddit orange */
+  box-shadow: 0 0 0 2px rgba(255, 69, 0, 0.2);
+}
+
+/* Checkbox Style overrides */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 28px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d7dadc;
+  user-select: none;
+  text-transform: none; /* overrides uppercase label */
+  letter-spacing: normal;
+}
+
+/* Hide default checkbox */
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Custom checkmark */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 18px;
+  background-color: #0b141a;
+  border: 1px solid #3d5158;
+  border-radius: 4px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover checkmark */
+.checkbox-container:hover input ~ .checkmark {
+  border-color: #ff4500;
+}
+
+/* Checked state checkmark */
+.checkbox-container input:checked ~ .checkmark {
+  background-color: #ff4500;
+  border-color: #ff4500;
+}
+
+/* Checkmark indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Show checkmark indicator when checked */
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  text-align: center;
+}
+
+.primary-btn {
+  background-color: #ff4500;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 69, 0, 0.3);
+}
+
+.primary-btn:hover {
+  background-color: #ff5a1f;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 69, 0, 0.4);
+}
+
+.primary-btn:active {
+  background-color: #e03d00;
+  transform: translateY(0);
+}
+
+.secondary-btn {
+  background-color: #3d5158;
+  color: #f2f4f5;
+  border: 1px solid #4f6871;
+}
+
+.secondary-btn:hover {
+  background-color: #4f6871;
+}
+
+.secondary-btn:active {
+  background-color: #2d3c42;
+}
+
+/* Progress Section */
+.progress-section {
+  border-top: 1px solid #2d3c42;
+  padding-top: 14px;
+}
+
+.progress-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #81949a;
+  text-transform: uppercase;
+}
+
+.progress-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ff4500;
+}
+
+/* Custom Progress Bar */
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #0b141a;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #2d3c42;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4500 0%, #ff7300 100%);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s ease-out;
+}
+
+/* Status Info */
+.status-container {
+  background-color: #0b141a;
+  border: 1px solid #2d3c42;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.status-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #81949a;
+  text-transform: uppercase;
+}
+
+.status-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d7dadc;
+  word-break: break-all;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
